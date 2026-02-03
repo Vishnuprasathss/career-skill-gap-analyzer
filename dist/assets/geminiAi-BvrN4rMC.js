@@ -1,0 +1,4 @@
+const i={generateContent:async(n,o)=>{var t;const a=`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${o}`;try{const e=await fetch(a,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`You are a helpful Career Coach and Technical Assistant. 
+                            Provide concise, professional, and encouraging answers using Markdown formatting.
+                            Use bold for emphasis, lists for steps, and code blocks for technical examples.
+                            User Question: ${n}`}]}]})});if(!e.ok){const r=await e.json();throw new Error(((t=r.error)==null?void 0:t.message)||"Gemini API Error")}return(await e.json()).candidates[0].content.parts[0].text}catch(e){throw console.error("Gemini API request failed:",e),e}}};export{i as geminiService};
